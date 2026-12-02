@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Baloo 2', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html.font-large {
+    font-size: 18px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-math {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  body {
+    background-color: #f0f9ff;
+    color: #0c2340;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: #071629;
+    color: #e6f2ff;
+  }
+}
+
+@keyframes floatBubble {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes riseBubble {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-160px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes celebratePop {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -120px)) scale(1.1) rotate(var(--rot, 180deg));
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatBubble 3.6s ease-in-out infinite;
+}
+
+.animate-celebrate-particle {
+  animation: celebratePop 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-celebrate-particle {
+    animation: none !important;
+  }
+}
+
+/* Print-friendly certificate rules */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0c2340 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-certificate {
+    box-shadow: none !important;
+    border: 6px double #0284c7 !important;
+    page-break-inside: avoid;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
